@@ -1,10 +1,10 @@
 pluginManagement {
     repositories {
+        maven {
+            url = uri('https://maven.fabricmc.net/')
+            allowSnapshots()
+        }
         mavenCentral()
         gradlePluginPortal()
-        maven {
-            name = "Fabric"
-            url = uri("https://maven.fabricmc.net/")
-        }
     }
 }
