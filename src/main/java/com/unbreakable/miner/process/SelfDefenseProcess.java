@@ -77,7 +77,7 @@ public class SelfDefenseProcess implements BotProcess {
 
         if (player.getAttackStrengthScale(0.0f) >= 0.95f && player.distanceTo(activeTarget) <= 3.6) {
             mc.gameMode.attack(player, activeTarget);
-            player.swing(InteractionHand.MAIN_HAND);
+          player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
         }
     }
 
