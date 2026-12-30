@@ -8,7 +8,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -113,7 +113,7 @@ public class SpawnerMineProcess implements BotProcess {
 
         // Specific block/item mining check
         if (!config.targetBlockId.isEmpty()) {
-            ResourceLocation id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            Identifier id = BuiltInRegistries.BLOCK.getKey(state.getBlock());
             return id != null && id.toString().equals(config.targetBlockId);
         }
 

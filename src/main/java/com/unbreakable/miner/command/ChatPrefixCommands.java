@@ -76,7 +76,7 @@ public final class ChatPrefixCommands {
 
     private static void notify(Minecraft mc, String msg) {
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.literal(msg), false);
+            mc.player.sendSystemMessage(Component.literal(msg));
         }
     }
 }
