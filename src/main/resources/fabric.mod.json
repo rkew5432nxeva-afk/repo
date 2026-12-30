@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "unbreakable_spawner_miner",
+  "version": "1.0.0",
+  "name": "Unbreakable Spawner Miner",
+  "description": "Modular utility mod for specific spawner mining, reactive mob defense, tunnel backfilling, auto-eat, and auto-mending.",
+  "authors": [
+    "Unbreakable"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.unbreakable.miner.UnbreakableMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
