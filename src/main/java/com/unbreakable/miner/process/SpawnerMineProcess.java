@@ -68,7 +68,7 @@ public class SpawnerMineProcess implements BotProcess {
         player.getInventory().setSelectedSlot(toolSlot);
 
         mc.gameMode.continueDestroyBlock(targetPos, Direction.UP);
-        player.swing(InteractionHand.MAIN_HAND);
+       player.swing(InteractionHand.MAIN_HAND, player.getMainHandItem().getAttackAnimation(), false);
     }
 
     private BlockPos findNearestTarget(Minecraft mc, BlockPos origin) {
