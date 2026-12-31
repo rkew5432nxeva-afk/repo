@@ -1,27 +1,41 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.18.4'
-    id 'maven-publish'
+    // 26.x ships unobfuscated, so this is the non-remapping Loom plugin and there is no mappings line.
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
 version = project.mod_version
-group = project.maven_group
+group = 'dev.spawnerhunter'
 
 repositories {
-    // Loom adds the Minecraft and Fabric repositories itself.
+    // Official Baritone jars, straight from the GitHub release page.
+    ivy {
+        url = 'https://github.com/cabaletta/baritone/releases/download'
+        patternLayout { artifact 'v[revision]/[artifact]-[revision].[ext]' }
+        metadataSources { artifact() }
+        content { includeGroup 'cabaletta' }
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Must be the "api" jar: the standalone jar obfuscates the API other mods call.
+    compileOnly "cabaletta:baritone-api-fabric:${project.baritone_version}"
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
 }
 
 java {
-    withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    options.release = 25
+    options.encoding = 'UTF-8'
 }

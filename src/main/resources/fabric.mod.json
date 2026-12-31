@@ -1,23 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "unbreakable_spawner_miner",
-  "version": "1.0.0",
-  "name": "Unbreakable Spawner Miner",
-  "description": "Modular utility mod for specific spawner mining, reactive mob defense, tunnel backfilling, auto-eat, and auto-mending.",
-  "authors": [
-    "Unbreakable"
-  ],
+  "id": "spawnerhunter",
+  "version": "${version}",
+  "name": "Spawner Hunter",
+  "description": "Uses Baritone to find and mine chosen mob spawners, with tool switching, eating, Mending repair and self-defense.",
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "com.unbreakable.miner.UnbreakableMod"
-    ]
+    "client": ["dev.spawnerhunter.SpawnerHunterClient"]
   },
   "depends": {
     "fabricloader": ">=0.19.5",
     "minecraft": "~26.3",
     "java": ">=25",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "baritone": ">=1.20.0"
   }
 }
